@@ -380,9 +380,9 @@
 
   .mission-rows { display: flex; flex-direction: column; gap: 8px; }
   .m-row { display: flex; gap: 6px; align-items: center; }
-  .m-icon { width: 54px; flex: none; text-align: center; padding: 10px 4px; font-size: 1.05rem; }
-  .m-title { flex: 1; }
-  .m-xp { width: 72px; flex: none; text-align: center; padding: 10px 4px; }
+  .m-icon { width: 54px; flex: 0 0 54px; max-width: 54px; text-align: center; padding: 10px 4px; font-size: 1.05rem; }
+  .m-title { flex: 1 1 auto; min-width: 0; }
+  .m-xp { width: 72px; flex: 0 0 72px; max-width: 72px; text-align: center; padding: 10px 4px; }
   .m-del {
     width: 38px; height: 40px; flex: none; border-radius: 10px; cursor: pointer;
     background: var(--card-sub); border: 1px solid var(--line); color: var(--muted); font-size: .85rem;
