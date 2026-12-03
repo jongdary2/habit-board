@@ -182,6 +182,10 @@
     font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums;
   }
   .xp-nums span:last-child { opacity: .9; }
+  .evo { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 8px; }
+  .evo span { font-size: .92rem; opacity: .4; transition: transform .3s ease, opacity .3s ease; filter: grayscale(.55); }
+  .evo span.past { opacity: .95; filter: grayscale(.15); }
+  .evo span.on { opacity: 1; filter: none; transform: scale(1.3); }
 
   /* donut */
   .ring-card { display: flex; align-items: center; gap: 16px; }
@@ -489,6 +493,7 @@
             <span id="xpNow">0 XP</span>
             <span id="xpNext">다음 진화까지 100 XP</span>
           </div>
+          <div class="evo" id="evoRail" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -1041,6 +1046,15 @@
       $("xpNext").textContent = "MAX 🏆";
     }
     $("xpBar").setAttribute("aria-valuenow", String(xp));
+    $("xpBar").setAttribute("aria-valuemax", String(next ? next.min : LEVELS[LEVELS.length - 1].min));
+
+    var rail = $("evoRail");
+    rail.textContent = "";
+    LEVELS.forEach(function (lv2, k) {
+      var s = el("span", k === i ? "on" : (k < i ? "past" : ""), lv2.icon);
+      s.title = "Lv." + (k + 1) + " " + lv2.name;
+      rail.appendChild(s);
+    });
   }
 
   function renderRing() {
